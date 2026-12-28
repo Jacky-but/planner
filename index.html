@@ -333,6 +333,7 @@ dialog:has([data-f=event]) header{margin-bottom:6px}
 .touring #toast{display:none}
 .tourli{flex:1;display:flex;align-items:center;gap:14px;min-height:58px;text-align:start}.tourli span{flex:1}.tourli b{display:block;font-weight:600}.tourli small{font-size:13px;color:var(--mut)}.tourall{width:100%;justify-content:center;min-height:50px}
 @media(prefers-reduced-motion:reduce){#tring.do::after{animation:none;box-shadow:0 0 0 6px rgba(255,255,255,.3)}}
+[data-f=suppl]:has([name=kind][value=white]:checked) fieldset:has([name=c]){display:none!important}
 
 </style>
 </head>
@@ -388,7 +389,7 @@ const dots=(s,h=44)=>{const d=dotCells(s);return `<svg class="dots" role="img" a
 const CATS={study:['Учёба','#c9b8ff','graduation-cap'],work:['Дело','#8fd8ff','briefcase'],sport:['Тренировка','#ffb3cf','dumbbell'],people:['Близкие','#ffd2a6','heart'],health:['Здоровье','#a8f0dd','stethoscope'],rest:['Отдых','#f3e3ff','leaf']};
 const SPH={body:['Тело','dumbbell'],mind:['Ум','brain'],study:['Учёба','graduation-cap'],work:['Дело','briefcase'],money:['Деньги','wallet'],love:['Близкие','heart'],home:['Дом','house'],rest:['Отдых','leaf']};
 const PCOL=[['#ffb199','#fff0e8'],['#a99bff','#ece8ff'],['#74c8ff','#e2f5ff'],['#ff8fc4','#ffe6f3'],['#7fe5cb','#e4fff8'],['#ffd56e','#fff6d9']];
-const PKIND={capsule:'Капсула',tablet:'Таблетка',softgel:'Гель-капсула',jar:'Порошок в банке'};
+const PKIND={capsule:'Капсула',white:'Белая капсула',tablet:'Таблетка',softgel:'Гель-капсула',jar:'Порошок в банке'};
 const TAGS=[['res','В ресурсе','zap'],['calm','Спокойно','leaf'],['focus','В фокусе','target'],['tired','Мало сил','battery-low'],['quiet','Нужна тишина','volume-x'],['open','Хочу общения','message-circle']];
 const NUD=[['proud','Горжусь тобой','trophy'],['hug','Обнимаю','heart'],['water','Попей воды','droplet'],['phone','Отложи телефон','smartphone'],['sleep','Пора спать','moon'],['streak','Держим серию','flame']];
 const WID={plan:['План дня','calendar-check'],sleep:['Сон','moon'],water:['Вода и еда','droplet'],supp:['Добавки','pill'],read:['Чтение','book-open'],habits:['Привычки и медали','flame'],people:['Люди и фокус','heart'],note:['Быстрая заметка','square-pen'],screen:['Экран','smartphone'],pair:['Вместе','heart-handshake']};
@@ -522,6 +523,7 @@ function pill(kind,c){const [a,b]=PCOL[c]||PCOL[0],g='p'+(++gid);
   const defs=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="${a}"/><stop offset="1" stop-color="${a}"/></linearGradient><linearGradient id="${g}b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
   const sh='<ellipse cx="35" cy="56" rx="19" ry="3.5" fill="#12001f" opacity=".3"/>';
   const body={capsule:`<g transform="rotate(-38 35 30)"><path d="M35 18H20a12 12 0 0 0 0 24h15z" fill="url(#${g})"/><path d="M35 18h15a12 12 0 0 1 0 24H35z" fill="url(#${g}b)"/><path d="M19 22.5h12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M35 18v24" stroke="#2a0440" stroke-opacity=".18" stroke-width="1.5"/></g>`,
+    white:`<defs><linearGradient id="${g}w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#dcd8e6"/></linearGradient></defs><g transform="rotate(-38 35 30)"><rect x="8" y="18" width="54" height="24" rx="12" fill="url(#${g}w)"/><path d="M35 18v24" stroke="#2a0440" stroke-opacity=".2" stroke-width="1.5"/></g>`,
     softgel:`<g transform="rotate(-28 35 30)"><ellipse cx="35" cy="30" rx="24" ry="14" fill="url(#${g})"/><ellipse cx="35" cy="33" rx="17" ry="8" fill="${b}" opacity=".45"/><path d="M21 23q9-5 20-3" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".9"/></g>`,
     tablet:`<g transform="rotate(-18 35 30)"><ellipse cx="35" cy="33" rx="21" ry="19" fill="${a}" opacity=".65"/><ellipse cx="35" cy="29" rx="21" ry="18.5" fill="url(#${g}b)"/><ellipse cx="35" cy="29" rx="17" ry="14.5" fill="${a}" opacity=".45"/><path d="M22 36 48 22" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>`,
     jar:`<rect x="21" y="7" width="28" height="10" rx="4" fill="url(#${g}b)"/><path d="M23 17h24q5 3 5 9v20a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8V26q0-6 5-9z" fill="url(#${g})"/><rect x="18" y="29" width="34" height="15" fill="#fff" opacity=".82"/><path d="M35 32v9M30.500 36.500h9" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`}[kind];
